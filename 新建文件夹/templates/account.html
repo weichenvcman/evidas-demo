@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>个人中心 · Evidas</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-logo" src="/static/evidas-logo.png" alt="Evidas">
+    </div>
+    <div class="topbar-right">
+      <a class="contact-link" href="/">返回数据平台</a>
+      <div class="account-wrap">
+        <button id="accountBtn" class="account-btn" type="button" aria-haspopup="true" aria-expanded="false">
+          <span class="avatar">赵</span>
+          <span class="account-name">赵三</span>
+          <span class="account-chevron">⌄</span>
+        </button>
+        <div id="accountMenu" class="account-menu hidden">
+          <a class="account-menu-item" href="/account">个人中心</a>
+          <button class="account-menu-item danger" type="button" data-logout>退出登录</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="breadcrumb-bar" aria-label="面包屑">
+    <span>数据库</span><span class="sep">/</span><span>商科</span><span class="sep">/</span><strong>个人中心</strong>
+  </nav>
+
+  <main class="account-layout">
+    <section class="panel profile-card">
+      <div class="profile-head">
+        <span class="avatar avatar-lg">赵</span>
+        <div>
+          <span class="eyebrow">ACCOUNT</span>
+          <h1 id="accountName">赵三</h1>
+          <p>数据分析师 · Evidas</p>
+        </div>
+      </div>
+
+      <div class="profile-grid">
+        <div><span>账号邮箱</span><strong id="accountEmail">evidas@vcmanconsulting.com</strong></div>
+        <div><span>所属领域</span><strong>商科 / 市场数据</strong></div>
+        <div><span>数据权限</span><strong>FTSE 100 · FTSE 250 · 周线行情</strong></div>
+        <div><span>账号类型</span><strong>Demo 体验账号</strong></div>
+      </div>
+
+      <div class="profile-actions">
+        <a class="primary-link" href="/">进入数据平台</a>
+        <button class="secondary" type="button" data-logout>退出登录</button>
+      </div>
+    </section>
+
+    <aside class="panel account-side">
+      <h3>快捷入口</h3>
+      <a href="/">财务数据 / 股价行情</a>
+      <a href="/contact">提交数据需求</a>
+
+      <h3>联系我们</h3>
+      <a href="mailto:evidas@vcmanconsulting.com">evidas@vcmanconsulting.com</a>
+      <p class="muted">Demo 模式，账号信息为示例；暂未接入真实登录。</p>
+    </aside>
+
+    <section class="panel account-data">
+      <div class="account-metrics">
+        <div class="account-metric balance-metric">
+          <span>账户余额</span>
+          <strong id="accountBalance">—</strong>
+        </div>
+        <div class="account-metric">
+          <span>数据下载量</span>
+          <strong id="accountDownloadRows">—</strong>
+        </div>
+        <div class="account-metric">
+          <span>下载任务数</span>
+          <strong id="accountDownloadCount">—</strong>
+        </div>
+      </div>
+
+      <div class="account-section-head">
+        <h3>过往下载任务</h3>
+        <span id="taskCount" class="muted"></span>
+      </div>
+      <div class="table-wrap">
+        <table class="account-tasks-table">
+          <thead>
+            <tr>
+              <th>时间</th>
+              <th>数据集</th>
+              <th>指数</th>
+              <th>公司</th>
+              <th>年份</th>
+              <th>指标</th>
+              <th>行数</th>
+              <th>状态</th>
+              <th>进度</th>
+            </tr>
+          </thead>
+          <tbody id="accountTaskRows">
+            <tr><td colspan="9" class="empty">加载中…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="adminPanel" class="panel admin-panel hidden">
+      <div class="admin-head">
+        <div>
+          <span class="eyebrow">ADMIN</span>
+          <h3>管理员面板</h3>
+        </div>
+        <span class="admin-badge">隐藏权限组设置</span>
+      </div>
+      <p class="muted">仅通过隐藏管理入口访问。可修改用户的权限组和账户余额。</p>
+      <div class="table-wrap">
+        <table class="admin-users-table">
+          <thead>
+            <tr>
+              <th>用户</th>
+              <th>邮箱</th>
+              <th>权限组</th>
+              <th>账户余额</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="adminUserRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <footer>
+    <p class="muted">Evidas · 数据展示与核查 Demo，不构成投资建议。</p>
+    <p class="footer-contact">更多需求：<a href="mailto:evidas@vcmanconsulting.com">evidas@vcmanconsulting.com</a></p>
+  </footer>
+
+  <script src="/static/account.js"></script>
+  <script src="/static/account-page.js"></script>
+</body>
+</html>

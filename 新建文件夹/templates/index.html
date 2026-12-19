@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evidas</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-logo" src="/static/evidas-logo.png" alt="Evidas">
+    </div>
+    <div class="topbar-right">
+      <a class="contact-link" href="/contact">联系我们</a>
+      <div class="account-wrap">
+        <button id="accountBtn" class="account-btn" type="button" aria-haspopup="true" aria-expanded="false">
+          <span class="avatar">赵</span>
+          <span class="account-name">赵三</span>
+          <span class="account-chevron">⌄</span>
+        </button>
+        <div id="accountMenu" class="account-menu hidden">
+          <a class="account-menu-item" href="/account">个人中心</a>
+          <button class="account-menu-item danger" type="button" data-logout>退出登录</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="breadcrumb-bar" aria-label="面包屑">
+    <span>数据库</span><span class="sep">/</span><span>商科</span><span class="sep">/</span><strong>市场数据</strong>
+  </nav>
+
+  <main class="workspace">
+    <aside class="domain-nav panel" aria-label="领域导航">
+      <div class="domain-head">
+        <h2>领域导航</h2>
+        <p>领域 / 子领域</p>
+      </div>
+
+      <div class="domain-tree">
+        <div class="nav-group open">
+          <button class="nav-group-head" type="button" aria-expanded="true">
+            <span>商科</span><span class="chevron">⌄</span>
+          </button>
+          <ul class="nav-items">
+            <li><button class="nav-item" data-placeholder="宏观数据" type="button">宏观数据</button></li>
+            <li>
+              <button class="nav-item active" type="button">市场数据</button>
+              <ul class="nav-subitems">
+                <li><button class="nav-subitem active" data-module="financials" type="button">财务数据</button></li>
+                <li><button class="nav-subitem" data-module="prices" type="button">股价行情</button></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-group open">
+          <button class="nav-group-head" type="button" aria-expanded="true">
+            <span>营销数据</span><span class="chevron">⌄</span>
+          </button>
+          <ul class="nav-items">
+            <li><button class="nav-item" data-placeholder="百度指数" type="button">百度指数</button></li>
+            <li><button class="nav-item" data-placeholder="微信指数" type="button">微信指数</button></li>
+            <li><button class="nav-item" data-placeholder="抖音指数" type="button">抖音指数</button></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <button class="nav-group-head" type="button" aria-expanded="false">
+            <span>生命科学/医学</span><span class="chevron">⌄</span>
+          </button>
+          <ul class="nav-items">
+            <li><button class="nav-item" data-placeholder="生命科学/医学" type="button">暂未接入</button></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <button class="nav-group-head" type="button" aria-expanded="false">
+            <span>工程学/物理学</span><span class="chevron">⌄</span>
+          </button>
+          <ul class="nav-items">
+            <li><button class="nav-item" data-placeholder="工程学/物理学" type="button">暂未接入</button></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <button class="nav-group-head" type="button" aria-expanded="false">
+            <span>其他</span><span class="chevron">⌄</span>
+          </button>
+          <ul class="nav-items">
+            <li><button class="nav-item" data-placeholder="其他" type="button">暂未接入</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="domain-current">当前：商科 / 市场数据</div>
+      <a class="domain-account" href="/account">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5Z"/></svg>
+        个人中心
+      </a>
+    </aside>
+
+    <div class="workspace-main">
+      <!-- ================= 财务数据模块 ================= -->
+      <section id="module-financials" class="module">
+        <section class="panel filters">
+          <div class="module-heading">
+            <div>
+              <h2>财务数据</h2>
+              <p id="datasetSubtitle">FTSE250 · 2016–2025 · 年度面板</p>
+            </div>
+            <span class="module-badge" id="datasetBadge">10 年</span>
+          </div>
+
+          <div class="filter-grid">
+            <label>指数
+              <select id="indexSelect"></select>
+            </label>
+            <div class="company-field">
+              <span class="field-label">公司</span>
+              <div id="companyMulti" class="multi-select">
+                <button id="companyTrigger" class="multi-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+                  <span id="companyLabel">全部公司 (All Companies)</span>
+                  <span class="multi-chevron">⌄</span>
+                </button>
+                <div id="companyMenu" class="multi-menu hidden">
+                  <div class="multi-search"><input id="companySearch" type="search" placeholder="搜索公司..."></div>
+                  <label class="multi-all"><input type="checkbox" id="companyAll" checked> 全部公司 (All Companies)</label>
+                  <div id="companyOptions" class="multi-options" role="listbox" aria-multiselectable="true"></div>
+                  <div class="multi-footer">
+                    <button id="companyClear" type="button">清空</button>
+                    <button id="companyDone" type="button" class="primary">确定</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <label>起始年份
+              <select id="yearFrom"></select>
+            </label>
+            <label>结束年份
+              <select id="yearTo"></select>
+            </label>
+          </div>
+          <p class="hint">FTSE 250 = Vistry 10 年面板；FTSE 100 = FTSE100_21-25 原始文件（100 家公司 / 500 行，2021–2025）。公司默认“全部公司”。</p>
+          <div id="datasetWarning" class="dataset-warning hidden"></div>
+
+          <div class="metrics-head">
+            <div>
+              <h2>财务数据种类</h2>
+              <p>可多选；表格按年份展示所选指标。</p>
+            </div>
+            <div class="metric-actions">
+              <button id="selectAll" type="button">全选</button>
+              <button id="clearAll" type="button">清空</button>
+            </div>
+          </div>
+          <div id="metricGroups" class="metric-groups"></div>
+
+          <div class="actions">
+            <button id="runBtn" class="primary" type="button">查询</button>
+            <button id="resetBtn" type="button">重置</button>
+          </div>
+        </section>
+
+        <section class="panel results">
+          <div class="result-head">
+            <div>
+              <h2 id="resultTitle">财务数据</h2>
+              <p id="resultSummary">等待查询…</p>
+            </div>
+            <div class="result-actions">
+              <button id="exportBtn" type="button">导出 CSV</button>
+            </div>
+          </div>
+
+          <div id="chips" class="chips"></div>
+
+          <div class="table-wrap">
+            <table id="dataTable">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+            <div id="finLockOverlay" class="lock-overlay hidden">
+              <button id="finLockBtn" type="button">🔒 付费解锁更多数据</button>
+            </div>
+          </div>
+
+          <div id="pager" class="pager"></div>
+
+          <details class="sql-box hidden">
+            <summary>查看本次 SQL</summary>
+            <pre id="sqlPreview">—</pre>
+          </details>
+        </section>
+      </section>
+
+      <!-- ================= 股价行情模块（Sheet2） ================= -->
+      <section id="module-prices" class="module hidden">
+        <section class="panel filters">
+          <div class="module-heading">
+            <div>
+              <h2>股价行情</h2>
+              <p>Weekly Prices · 周线 OHLCV</p>
+            </div>
+            <span class="module-badge">101 家公司</span>
+          </div>
+
+          <div class="filter-grid">
+            <label>指数
+              <select id="priceIndexSelect"></select>
+            </label>
+            <div class="company-field">
+              <span class="field-label">公司</span>
+              <div id="priceCompanyMulti" class="multi-select">
+                <button id="priceCompanyTrigger" class="multi-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+                  <span id="priceCompanyLabel">—</span>
+                  <span class="multi-chevron">⌄</span>
+                </button>
+                <div id="priceCompanyMenu" class="multi-menu hidden">
+                  <div class="multi-search"><input id="priceCompanySearch" type="search" placeholder="搜索公司..."></div>
+                  <div id="priceCompanyOptions" class="multi-options" role="listbox" aria-multiselectable="true"></div>
+                  <div class="multi-footer">
+                    <button id="priceCompanyClear" type="button">重置</button>
+                    <button id="priceCompanyDone" type="button" class="primary">确定</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <label>起始年份
+              <select id="priceYearFrom"></select>
+            </label>
+            <label>结束年份
+              <select id="priceYearTo"></select>
+            </label>
+          </div>
+          <p class="hint">按周所在年份的指数成员资格过滤；价格单位 GBX，CNBC adjusted 口径。</p>
+
+          <div class="metrics-head">
+            <div>
+              <h2>行情数据种类</h2>
+              <p>可多选；表格按周展示所选指标。</p>
+            </div>
+            <div class="metric-actions">
+              <button id="priceSelectAll" type="button">全选</button>
+              <button id="priceClearAll" type="button">清空</button>
+            </div>
+          </div>
+          <div id="priceMetricGroups" class="metric-groups"></div>
+
+          <div class="actions">
+            <button id="priceRunBtn" class="primary" type="button">查询</button>
+            <button id="priceResetBtn" type="button">重置</button>
+          </div>
+        </section>
+
+        <section class="panel results">
+          <div class="result-head">
+            <div>
+              <h2 id="priceResultTitle">股价行情</h2>
+              <p id="priceResultSummary">等待查询…</p>
+            </div>
+            <div class="result-actions">
+              <label id="pricePageSizeWrap" class="inline-label">每页
+                <select id="pricePageSize">
+                  <option value="25">25</option>
+                  <option value="50" selected>50</option>
+                  <option value="100">100</option>
+                </select>
+              </label>
+              <button id="priceExportBtn" type="button">导出 CSV</button>
+            </div>
+          </div>
+
+          <div id="priceChips" class="chips"></div>
+
+          <div id="priceChartWrap" class="price-chart hidden">
+            <div class="price-chart-head">
+              <strong id="priceChartTitle">开盘价 / 收盘价趋势</strong>
+              <div class="price-chart-controls">
+                <div id="priceChartLegend" class="price-chart-legend"></div>
+                <div class="price-chart-actions">
+                  <button id="priceChartDownloadPng" type="button">下载 PNG</button>
+                  <button id="priceChartDownloadSvg" type="button">下载 SVG</button>
+                </div>
+              </div>
+            </div>
+            <div id="priceChart" class="price-chart-body"></div>
+          </div>
+
+          <div class="table-wrap">
+            <table id="priceTable">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+            <div id="priceLockOverlay" class="lock-overlay hidden">
+              <button id="priceLockBtn" type="button">🔒 付费解锁更多数据</button>
+            </div>
+          </div>
+
+          <div id="pricePager" class="pager"></div>
+
+          <details class="sql-box hidden">
+            <summary>查看本次 SQL</summary>
+            <pre id="priceSqlPreview">—</pre>
+          </details>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <div id="paywallModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="paywallTitle">
+    <div class="modal-card paywall-card">
+      <div class="modal-head">
+        <h3 id="paywallTitle">付费解锁更多数据</h3>
+        <button id="paywallClose" type="button" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="paywallText">当前筛选仅显示第 1 行，后续数据已锁定。</p>
+        <p id="paywallDetail" class="muted"></p>
+        <div class="paywall-price">
+          <span>本次解锁</span>
+          <strong id="paywallPrice">¥50.00</strong>
+        </div>
+        <p id="paywallBalance" class="paywall-balance">账户余额：—</p>
+        <p id="paywallError" class="paywall-error"></p>
+      </div>
+      <div class="paywall-actions">
+        <button id="paywallCancel" class="secondary" type="button">暂不解锁</button>
+        <button id="paywallPay" class="primary" type="button">使用余额解锁</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="source-links">
+      <span class="source-label">数据来源：</span>
+      <span id="sourceLinks">加载中…</span>
+    </div>
+    <p class="muted">Demo 仅用于数据展示与核查，不构成投资建议。</p>
+    <p class="footer-contact">更多需求：<a href="mailto:evidas@vcmanconsulting.com">evidas@vcmanconsulting.com</a></p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+  <script src="/static/account.js"></script>
+</body>
+</html>

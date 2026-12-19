@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>联系我们 · Evidas</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-logo" src="/static/evidas-logo.png" alt="Evidas">
+    </div>
+    <div class="topbar-right">
+      <a class="contact-link" href="/">返回数据平台</a>
+      <div class="account-wrap">
+        <button id="accountBtn" class="account-btn" type="button" aria-haspopup="true" aria-expanded="false">
+          <span class="avatar">赵</span>
+          <span class="account-name">赵三</span>
+          <span class="account-chevron">⌄</span>
+        </button>
+        <div id="accountMenu" class="account-menu hidden">
+          <a class="account-menu-item" href="/account">个人中心</a>
+          <button class="account-menu-item danger" type="button" data-logout>退出登录</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="contact-layout">
+    <section class="panel contact-card">
+      <span class="eyebrow">CONTACT · 需求提交</span>
+      <h1>告诉我们你的数据需求</h1>
+      <p class="contact-lede">
+        需要扩展公司范围、补充财务指标、调整时间区间，或导出指定格式的数据？
+        在下方描述你的需求，提交后会保存到后台数据库。
+      </p>
+
+      <div class="contact-email">
+        <span>如有更多需求，可直接发邮件：</span>
+        <a href="mailto:evidas@vcmanconsulting.com">evidas@vcmanconsulting.com</a>
+      </div>
+
+      <form id="contactForm" novalidate>
+        <div class="form-grid">
+          <label>姓名 / 公司（选填）
+            <input id="contactName" name="name" type="text" maxlength="120" placeholder="例如：张三 / ABC Capital">
+          </label>
+          <label>邮箱（选填，便于回复）
+            <input id="contactEmail" name="email" type="email" maxlength="200" placeholder="name@example.com">
+          </label>
+        </div>
+
+        <label>需求描述 <span class="required">*</span>
+          <textarea id="contactMessage" name="message" rows="7" maxlength="5000" required
+            placeholder="例如：需要 FTSE 250 公司 2016–2025 的营收、净利润、ROE，按公司导出 CSV。"></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button id="contactSubmit" class="primary" type="submit">提交需求</button>
+          <span id="contactHint" class="form-hint">提交后会保存到后台数据库</span>
+        </div>
+      </form>
+
+      <div id="contactSuccess" class="contact-success hidden">
+        <h2>已收到你的需求</h2>
+        <p>我们会尽快处理，并通过你留下的邮箱联系；也可以直接发邮件到
+          <a href="mailto:evidas@vcmanconsulting.com">evidas@vcmanconsulting.com</a>。
+        </p>
+        <button id="contactAgain" class="secondary" type="button">再提交一条</button>
+      </div>
+    </section>
+
+    <aside class="panel contact-aside">
+      <h3>可以提交什么</h3>
+      <ul>
+        <li>扩展公司范围或指数范围</li>
+        <li>补充财务指标、比率或历史年份</li>
+        <li>指定导出格式（Excel / CSV / 数据库）</li>
+        <li>定制数据接口或定期更新</li>
+      </ul>
+
+      <h3>直接联系</h3>
+      <a class="aside-email" href="mailto:evidas@vcmanconsulting.com">evidas@vcmanconsulting.com</a>
+      <p class="muted aside-note">邮件中请尽量说明公司、年份、指标和交付形式。</p>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="source-links">
+      <span class="source-label">数据来源：</span>
+      <a href="https://www.vistry.co.uk/investors/results-reports-presentations" target="_blank" rel="noreferrer">Vistry annual reports</a>
+      <span class="source-dot">·</span>
+      <a href="https://ts-api.cnbc.com/harmony/app/charts/5Y.json?symbol=VTY-GB" target="_blank" rel="noreferrer">CNBC weekly chart API</a>
+      <span class="source-dot">·</span>
+      <a href="https://stockanalysis.com/quote/lon/VTY/financials/" target="_blank" rel="noreferrer">StockAnalysis</a>
+    </div>
+    <p class="muted">Demo 仅用于数据展示与核查，不构成投资建议。</p>
+  </footer>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/static/contact.js"></script>
+  <script src="/static/account.js"></script>
+</body>
+</html>
